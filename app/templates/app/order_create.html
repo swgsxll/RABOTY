@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>Оформление заказа</title></head>
+<body>
+    <h1>Оформление заказа</h1>
+    <p><a href="/">Главная</a> | <a href="/products/">Каталог</a></p>
+
+    <form method="post" action="/orders/create/">
+        {% csrf_token %}
+        <p>ФИО: <input type="text" name="full_name" required></p>
+        <p>Email: <input type="email" name="email" required></p>
+        <p>Телефон: <input type="text" name="phone"></p>
+        <p>Адрес: <input type="text" name="address"></p>
+        <p>Товар:
+            <select name="product_id" required>
+                {% for p in products %}
+                    <option value="{{ p.id }}">{{ p.name }} ({{ p.price }} ₽)</option>
+                {% endfor %}
+            </select>
+        </p>
+        <p>Количество: <input type="number" name="quantity" value="1" min="1"></p>
+        <button type="submit">Создать заказ</button>
+    </form>
+</body>
+</html>
